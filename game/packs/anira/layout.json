@@ -1,0 +1,71 @@
+{
+  "seed": 1717,
+  "bounds": { "min_x": -150, "max_x": 140, "min_z": -765, "max_z": 80, "cell": 3.0 },
+  "spawn": { "vehicle": [0, 0], "vehicle_exit": [-2.3, -0.4], "yaw_deg": 0 },
+  "paths": [
+    { "id": "road", "surface": "road", "half_width": 3.6, "points": [[0, 33, 90], [0, 33, 0], [-6, 33, -25], [-22, 33.5, -60], [-60, 34, -95]] },
+    { "id": "trail", "surface": "mud", "half_width": 1.3, "points": [[3, 33, -3], [16, 31, -18], [42, 27, -68], [34, 23, -108], [22, 19, -142]] },
+    { "id": "trail_up", "surface": "mud", "half_width": 1.25, "points": [[-28, 9.5, -228], [-30, 9, -240], [-21, 9, -308], [8, 13.5, -368], [45, 22, -412], [42, 30, -472], [0, 36, -510], [-21, 39, -528], [-15, 45, -585], [22, 55, -645], [60, 66, -698]] }
+  ],
+  "water": { "half_width": 6.5, "depth": 1.6, "points": [[-100, 26, -700], [-95, 23, -640], [-78, 13, -495], [-62, 8, -390], [-50, 5.5, -308], [-54, 4, -240], [-90, 1, -165], [-150, -4, -95], [-190, -7, -80]] },
+  "edge_drop": { "z": -702, "slope": 1.9 },
+  "pads": [
+    { "at": [0, 0], "y": 33, "radius": 7 },
+    { "at": [7, -524], "y": 37, "radius": 8 },
+    { "at": [-37, -536], "y": 39.4, "radius": 9 },
+    { "at": [54, -418], "y": 22.6, "radius": 5 },
+    { "at": [60, -698], "y": 66, "radius": 4.5 }
+  ],
+  "places": {
+    "jeep": { "at": [0, 0], "radius": 3.2 },
+    "broken_road": { "at": [2, -4], "radius": 14 },
+    "cedar_path": { "at": [42, -68], "radius": 16 },
+    "river_anira": { "at": [-30, -240], "radius": 22 },
+    "high_spring": { "at": [52, -416], "radius": 13 },
+    "keeper_camp": { "at": [7, -522], "radius": 12 },
+    "rest_cave": { "at": [-37, -536], "radius": 5.2 },
+    "trail_end": { "at": [60, -698], "radius": 7 }
+  },
+  "structures": [
+    { "type": "vehicle", "at": [0, 0], "yaw_deg": 0, "place": "jeep" },
+    { "type": "landslide", "at": [-6, -24], "radius": 9 },
+    { "type": "cave", "at": [-37, -536], "yaw_deg": -90, "place": "rest_cave" },
+    { "type": "camp", "at": [7, -524], "yaw_deg": 153, "person": "keeper" },
+    { "type": "spring", "at": [54, -418], "yaw_deg": 90, "item": "spring_water" },
+    { "type": "vista", "at": [60, -698] },
+    { "type": "marker", "at": [5.5, -5.5] },
+    { "type": "marker", "at": [-26, -232] },
+    { "type": "marker", "at": [2, -365] },
+    { "type": "marker", "at": [-13, -574] }
+  ],
+  "props": [
+    { "item": "walking_stick", "at": [38.5, -58] },
+    { "item": "living_cedar", "at": [44.8, -78] },
+    { "item": "living_cedar", "at": [-22, -207] },
+    { "item": "living_cedar", "at": [38, -480] },
+    { "item": "dead_cedar", "at": [37, -92] },
+    { "item": "dead_cedar", "at": [29, -134] },
+    { "item": "dead_cedar", "at": [4, -164] },
+    { "item": "dead_cedar", "at": [-8, -198] },
+    { "item": "wet_wood", "at": [6, -176] },
+    { "item": "dead_cedar", "at": [-10, -339] },
+    { "item": "dead_cedar", "at": [47, -446] },
+    { "item": "dead_cedar", "at": [26, -494] },
+    { "item": "dead_cedar", "at": [-13, -550] },
+    { "item": "dead_cedar", "at": [-22, -572] },
+    { "item": "wet_wood", "at": [44, -73] },
+    { "item": "wet_wood", "at": [8, -154] },
+    { "item": "wet_wood", "at": [-27, -265] },
+    { "item": "wet_wood", "at": [38, -400] },
+    { "item": "wet_wood", "at": [-17, -541] },
+    { "item": "tinder", "at": [-9, -183] },
+    { "item": "tinder", "at": [-41, -533.5] },
+    { "item": "berry_edible", "at": [34, -116] },
+    { "item": "berry_edible", "at": [15, -376] },
+    { "item": "berry_lookalike", "at": [26, -121] },
+    { "item": "berry_lookalike", "at": [13, -382] },
+    { "item": "river_water", "at": [-47, -240] },
+    { "item": "river_water", "at": [-43.5, -300] },
+    { "item": "river_water", "at": [-46, -270] }
+  ]
+}

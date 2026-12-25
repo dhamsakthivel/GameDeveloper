@@ -1,0 +1,8 @@
+[
+  { "id": "leave_weight", "name": "Leave the heavy kit", "text": "Take what the trail needs. Everything else is slower and colder.", "limit": "What you leave in the jeep stays yours.", "watch": ["breakdown"], "try": ["left_light"], "test": ["reached_before_dark:rest_cave"] },
+  { "id": "drink_spring", "name": "Prefer the spring", "text": "The river is easy to reach. The spring is safe to drink.", "limit": "Do not dirty the spring.", "watch": ["read_note", "inspect:river_water"], "try": ["use:spring_water"], "test": ["rested_watered"] },
+  { "id": "dead_wood", "name": "Take dead wood", "text": "Fallen grey wood burns. Standing trees hold the wet slope.", "limit": "Living trees are not fuel.", "watch": ["inspect:living_cedar", "inspect:dead_cedar", "taught:dead_wood"], "try": ["gather:dead_cedar"], "test": ["fire_lit"] },
+  { "id": "windbreak_fire", "name": "Fire in shelter", "text": "Dry tinder, dead wood and a wall between the fire and the wind.", "limit": "Cover the fire when you leave.", "watch": ["taught:fire", "fire_failed"], "try": ["fire_lit_sheltered"], "test": ["rested_by_fire"] },
+  { "id": "fog_river", "name": "Follow river sound", "text": "When you cannot see, stop, listen and keep the river on the same side.", "limit": "Do not climb in fog.", "watch": ["read_note", "compass_in_fog", "taught:fog", "path_faded"], "try": ["listened_in_fog", "followed_water_in_fog"], "test": ["reached_in_fog:high_spring"] },
+  { "id": "arrive_well", "name": "Arrive well", "text": "Greet first. Walk around the bedding and the fire ring. Then watch.", "limit": "Hospitality is a practice.", "watch": ["reached:keeper_camp"], "try": ["greeted:keeper"], "test": ["taught:fire"] }
+]

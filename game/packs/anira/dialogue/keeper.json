@@ -1,0 +1,10 @@
+[
+  { "id": "refuse", "needs": ["trampled:keeper"], "clears": ["trampled:keeper"], "emits": ["corrected:keeper"], "lines": ["You are standing in my house.", "Step around. Then we can start again."] },
+  { "id": "greet", "without": ["greeted:keeper"], "emits": ["greeted:keeper"], "lines": ["You walked. Good.", "Sit out of the wind a moment."] },
+  { "id": "living", "needs": ["cut_living"], "without": ["scolded_cutting"], "emits": ["scolded_cutting", "taught:dead_wood"], "lines": ["That wood is green. I can smell it on your hands.", "Dead wood. The standing trees keep the path."] },
+  { "id": "wood", "without": ["taught:dead_wood"], "emits": ["taught:dead_wood"], "lines": ["Dead wood. The standing trees keep the path.", "Grey, light, snaps clean. Three or four pieces for a night."] },
+  { "id": "fire", "without": ["taught:fire"], "emits": ["taught:fire"], "demonstrates": "fire", "lines": ["Watch my hands, not my face.", "Fire wants a wall from the wind. Dry start first, then the wood.", "The cave is yours tonight. The hearth is at the back."] },
+  { "id": "fog", "without": ["taught:fog"], "emits": ["taught:fog"], "lines": ["In cloud, listen. Do not climb.", "People who climb to see end up nowhere."] },
+  { "id": "night", "without": ["rested_night"], "lines": ["There is weather coming. Get your fire lit.", "Kel's edge is better in the light."] },
+  { "id": "morning", "lines": ["The path goes up from the cave. Kel is past the edge.", "Your jeep will still be there."] }
+]

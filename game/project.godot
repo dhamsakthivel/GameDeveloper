@@ -1,0 +1,26 @@
+config_version=5
+
+[application]
+
+config/name="Mountain World"
+config/description="Prototype 1: a short solo trek in Anira."
+config/version="0.1.1"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+config/icon="res://icon.svg"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.07, 0.09, 0.09, 1)
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=1
+textures/vram_compression/import_etc2_astc=true

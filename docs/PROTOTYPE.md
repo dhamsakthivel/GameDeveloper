@@ -3,7 +3,7 @@
 **Project:** Mountain World — survival, trekking, and learning to live with the land  
 **Working pack:** Anira, a fictional Himalayan-style valley  
 **Document purpose:** lock what Prototype 1 is, how it is built, and how later mountains reuse the same format  
-**Status:** design lock for the first playable prototype  
+**Status:** design lock, with a first playable build in `game/`. Findings and changes are in [REVIEW.md](./REVIEW.md)  
 **Audience:** design, engineering, art, audio, and anyone improvising a new mountain pack
 
 This document is the source of truth for Prototype 1. If a later idea conflicts with this file, either change this file on purpose or leave the idea for a later prototype.
@@ -14,7 +14,7 @@ This document is the source of truth for Prototype 1. If a later idea conflicts 
 
 A solo player’s jeep dies on a wet mountain road; they leave the modern cabin, walk a short Himalayan-style forest, stay alive through dusk and a storm, and learn a few real items and practices by doing them.
 
-If that 30–45 minute loop feels like being there, the format is proven.
+If that first walk, about 20–35 minutes for a new player, feels like being there, the format is proven.
 
 ---
 
@@ -43,7 +43,7 @@ These decisions are fixed for Prototype 1 unless this document is revised.
 | Fantasy | Arrive by machine, continue by older ways of living with nature |
 | Camera | First-person |
 | Players | Solo |
-| Session | 30–45 minutes |
+| Session | About 20–35 minutes for a first walk |
 | Difficulty | Story survival: recoverable failure |
 | Goal of play | Reach shelter, survive the night, learn, arrive at the trail end |
 | Engine | Godot 4 |
@@ -102,7 +102,7 @@ Every mountain, including Anira, fills the same slots. Prototype 1 must already 
 | Break | Modern route fails | Landslide / flood, engine dies, phone loses signal |
 | Walk | Trek and read the land | Road → cedar path → river → spring → cave |
 | Needs | Body systems | Warmth, wetness, stamina, hunger-lite, orientation |
-| Items | Inspectable, journaled objects | About 12 items |
+| Items | Inspectable, journaled objects | 14 items |
 | Practices | Watch, try, need later | About 6 practices |
 | People | At least one local teacher | One trail keeper |
 | Journal | Items, Practices, Places | Same three tabs |
@@ -137,7 +137,7 @@ See [MOUNTAIN_PACK_FORMAT.md](./MOUNTAIN_PACK_FORMAT.md) for the blank template 
 
 - First-person or seated view inside the jeep.
 - Rain on glass, wipers optional, heater feel, dying radio.
-- Player can look, open glovebox, see a simple trail note.
+- Player can look, open the glovebox, and read a short trail note signed by the keeper. The note carries the first two rules, “river first, then spring” and “in cloud, listen”, because the player needs them long before meeting the keeper.
 - Teach: look, interact, pack.
 
 ### Beat 2 — The break
@@ -150,6 +150,7 @@ See [MOUNTAIN_PACK_FORMAT.md](./MOUNTAIN_PACK_FORMAT.md) for the blank template 
 
 - First steps on mud and forest path.
 - Footsteps change. River sound becomes the compass.
+- Fog arrives when the player reaches the cedars, or at 17:10 if they are slow. This is the fog beat that `fog_river` depends on.
 - Objective, spoken by the world more than by UI: follow water to the spring.
 
 ### Beat 4 — Forest and river
@@ -173,18 +174,18 @@ See [MOUNTAIN_PACK_FORMAT.md](./MOUNTAIN_PACK_FORMAT.md) for the blank template 
 
 - Light falls. Temperature drops. Rain or wind returns.
 - Player builds fire, uses clothing layers, stays dry enough.
-- Night tests what was learned.
+- Night tests what was learned. The player rests until first light, and the cold wakes them early if the fire was not good enough.
 
 ### Beat 8 — Trail end and journal
 
-- Short walk to a viewpoint or Kel’s edge.
+- In the morning, a short walk to Kel’s edge. The player may also go up at night, and the ending says so.
 - One strong vista.
 - Journal shows discovered items, practices, and places.
 - Rest saves. Player may return toward the car.
 
 ### Failure and recovery
 
-- If warmth or stamina collapses, the player wakes cold at the last shelter: car or cave.
+- If warmth runs out, or the player is exhausted while already very cold, they wake cold at the last shelter: car or cave. Two hours are lost.
 - No harsh permadeath.
 - The journal keeps what was already learned.
 
@@ -228,7 +229,8 @@ Each system below must exist in a simple form. Depth can grow later; absence can
 
 ### 8.1 Movement and feel
 
-- Walk, look, crouch, interact
+- Walk, look, crouch, interact, hold to listen
+- Keyboard and a default controller layout
 - Slope and pack weight slow the player
 - Stamina drains on faster movement and steep ground
 - Footsteps depend on surface
@@ -243,6 +245,7 @@ Each system below must exist in a simple form. Depth can grow later; absence can
 | Wetness | Rises in rain and river; worsens warmth |
 | Stamina | Limits hurry and climb of the short steep path |
 | Hunger-lite | Slow drain; one food item can help; not a full cooking sim |
+| Water-lite | Slow drain; the spring refills it cleanly, the river refills it and makes the player ill for a while |
 | Orientation | Compass/map help in clear weather; fog forces river, landmarks, keeper advice |
 
 HUD shows these only as much as needed. When the player is stable, HUD can fade.
@@ -314,7 +317,7 @@ Prototype-grade but spatial:
 | Content | Count | Notes |
 | --- | --- | --- |
 | Places | 8 | Listed above |
-| Journal items | 12 | Listed below |
+| Journal items | 14 | Listed below |
 | Practices | 6 | Listed below |
 | NPCs | 1 | Keeper |
 | Weather states | 3 | Rain, fog, clearing cold |
@@ -341,7 +344,9 @@ Prototype-grade but spatial:
 | `berry_lookalike` | Lookalike berry | Do not eat |
 | `car_compass` | Car compass or phone map | Works until fog and dead signal |
 
-If production needs exactly 12, merge `cord` and `blade` into a small trail kit. The lookalike berry must stay.
+The count is 14. `cord` and `blade` stay separate because each does a different job: cord lets the player carry more wood, and the blade shaves tinder. The lookalike berry must stay.
+
+The jeep also holds two heavy extras, a tool kit and a crate of bottles. They exist so that `leave_weight` is a real choice, and they have no journal entry.
 
 ### 9.2 Practices
 
@@ -351,8 +356,8 @@ If production needs exactly 12, merge `cord` and `blade` into a small trail kit.
 | `drink_spring` | Prefer the spring | Inspect water + keeper or journal | Thirst / bad water hint |
 | `dead_wood` | Take dead wood, leave living trees | Inspect + keeper | Fire fails or world note |
 | `windbreak_fire` | Build fire in shelter from wind | Try + keeper demo | Storm kills exposed fire |
-| `fog_river` | In fog, follow river sound | Fog beat | Getting lost |
-| `arrive_well` | Greet, do not trampling the camp edge | Keeper reaction | Help withheld or delayed |
+| `fog_river` | In fog, stop, listen, and follow river sound | Fog beat, path fade, listen | Getting lost |
+| `arrive_well` | Greet, do not trample the camp edge | Keeper reaction | Help withheld or delayed |
 
 ### 9.3 Places journal
 
@@ -442,7 +447,7 @@ Half of immersion. River and rain must locate the player in space.
 | Renderer | Godot 4 3D, fog, rain particles, simple wetness |
 | Content | Data files for items, practices, places, dialogue |
 | Save | Local |
-| Input | Keyboard/mouse first; controller if time |
+| Input | Keyboard/mouse, plus a default controller layout |
 | Build | Desktop |
 | Tools | Git, Godot editor |
 
@@ -465,7 +470,7 @@ docs/
 
 - Core code must not hardcode Anira names, item lists, or keeper lines
 - Pack data owns names, text, weather tuning, and content counts
-- A missing pack field should fail loudly in development
+- A missing pack field must stop the game and name the file and field
 - Prototype can use placeholder meshes; it cannot use placeholder learning data
 
 ### Explicitly later tech
@@ -482,7 +487,7 @@ Unreal Engine 5, dedicated servers, accounts, mobile, creator tools, photogramme
 - Leave the car with a limited pack
 - Forest, river, spring, cave, keeper, viewpoint
 - Warmth, wet, stamina, fire, water, night, fog
-- 12 items, 6 practices, journal
+- 14 items, 6 practices, journal
 - Recoverable failure
 - Local save
 - Data-driven Anira pack

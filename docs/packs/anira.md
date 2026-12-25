@@ -34,10 +34,10 @@ Prototype rules: [PROTOTYPE.md](../PROTOTYPE.md)
 | --- | --- |
 | Arrival threshold | Jeep on the Broken Road, rain |
 | Break / modern failure | Road blocked, engine dies, phone loses signal |
-| Walk and first compass | Follow river sound from road to spring |
+| Walk and first compass | Follow the path to the cedars, then listen and keep the river on the left |
 | Elevation or landscape bands | Road cut, cedar forest, river, spring rise, cave shelf |
 | Body needs that matter here | Warmth, wetness, stamina, hunger-lite, orientation |
-| Items | 12–14 listed below |
+| Items | 14 journal items |
 | Practices | 6 listed below |
 | People | One trail keeper |
 | Journal places | 8 prototype places |
@@ -95,9 +95,9 @@ Full-pack bands for later: rhododendron slope, meadow shelf, Kel village, high p
 
 | State | When | Play effect | Sound / look |
 | --- | --- | --- | --- |
-| Rain | Opening and storm beat | Wetness up, fire harder, mud slower | Rain on leaves, jeep roof, hood |
-| Fog | Mid-slice | Compass weak, path short, river becomes guide | Soft world, close trees |
-| Clearing cold | Dusk and after rain | Temperature drop, breath visible, fire precious | Wind, dripping, far quiet |
+| Rain | Opening, and the storm beat with full wind from 20:15 | Wetness up, fire harder, mud slower | Rain on leaves, jeep roof, hood |
+| Fog | On reaching the cedars, or 17:10 | Compass weak, path short, river becomes guide | Soft world, close trees |
+| Clearing cold | From 18:20 until the storm, then from 01:30 | Temperature drop, breath visible, fire precious | Wind, dripping, far quiet |
 
 - Day length feel: one short mountain afternoon into night
 - Night danger: cold, poor sight, bad camp
@@ -150,7 +150,7 @@ Full-pack bands for later: rhododendron slope, meadow shelf, Kel village, high p
 | `drink_spring` | Prefer the spring | Spring vs river | Drink at spring | Thirst or journal warning | Do not dirty the spring |
 | `dead_wood` | Take dead wood | Forest floor vs standing trees | Gather fallen wood | Fire fails or keeper remarks | Living trees hold the wet slope |
 | `windbreak_fire` | Fire in shelter | Keeper demo or cave mouth | Build fire out of wind | Storm kills open fire | Cover the fire on leaving |
-| `fog_river` | Follow river sound | Fog closes in | Walk by hearing | Lost among cedars | Do not climb in fog |
+| `fog_river` | Follow river sound | Fog closes in and the path fades | Stop and listen, then walk by hearing | Lost among cedars | Do not climb in fog |
 | `arrive_well` | Arrive well | Keeper camp edge | Greet, keep off bedding and fire ring | Keeper delays help | Hospitality is a practice |
 
 ---
@@ -226,30 +226,31 @@ game/packs/anira/
   practices.json
   people.json
   weather.json
+  layout.json
   dialogue/keeper.json
-  audio/
-  scenes/anira_slice.tscn
 ```
+
+The valley is built from `layout.json` when the game starts, so there is no scene file to keep in step.
 
 ---
 
 ## 15. Ready checklist
 
-- [ ] Arrival and break
-- [ ] Walkable slice
-- [ ] Day/night and weather that change decisions
-- [ ] Body needs that match the climate
-- [ ] Items with use and do-not
-- [ ] Practices shown, tried, and tested
-- [ ] Keeper present
-- [ ] Journal places
-- [ ] Jeep and cave saves
-- [ ] Trail-end vista
-- [ ] Learning outcomes
-- [ ] No sacred loot
-- [ ] Same controls and journal as the core game
+- [x] Arrival and break
+- [x] Walkable slice
+- [x] Day/night and weather that change decisions
+- [x] Body needs that match the climate
+- [x] Items with use and do-not
+- [x] Practices shown, tried, and tested
+- [x] Keeper present
+- [x] Journal places
+- [x] Jeep and cave saves
+- [x] Trail-end vista
+- [x] Learning outcomes
+- [x] No sacred loot
+- [x] Same controls and journal as the core game
 
-Prototype 1 content is specified. Engine work has not started in this repository.
+A box is ticked when it exists in `game/` and the automated playthrough reaches it. None of this has been tested with real players yet.
 
 ---
 

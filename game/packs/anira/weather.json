@@ -1,0 +1,18 @@
+{
+  "sunrise": "06:15",
+  "sunset": "18:20",
+  "minutes_per_second": 0.22,
+  "states": {
+    "rain":     { "name": "Rain",          "rain": 0.65, "wind": 0.3,  "fog": 0.014, "air": 0.0 },
+    "fog":      { "name": "Fog",           "rain": 0.0,  "wind": 0.05, "fog": 0.055, "air": -1.0 },
+    "clearing": { "name": "Clearing cold", "rain": 0.0,  "wind": 0.35, "fog": 0.0035, "air": -2.0 }
+  },
+  "schedule": [
+    { "state": "rain", "clock": "15:30", "day": 0 },
+    { "state": "fog", "clock": "17:10", "day": 0, "or_place": "cedar_path", "line": "" },
+    { "state": "clearing", "clock": "18:20", "day": 0, "line": "The cloud lifts. You can see your breath." },
+    { "state": "rain", "clock": "20:15", "day": 0, "strength": 1.5, "wind": 1.0, "line": "The storm arrives all at once." },
+    { "state": "clearing", "clock": "01:30", "day": 1, "line": "" }
+  ],
+  "air_by_clock": [ ["00:00", 1], ["05:00", -1], ["08:00", 3], ["13:00", 11], ["15:30", 10], ["18:00", 7], ["21:00", 3] ]
+}

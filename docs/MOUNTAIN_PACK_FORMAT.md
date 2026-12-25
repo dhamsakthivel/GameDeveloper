@@ -220,12 +220,38 @@ game/packs/<pack_id>/
   practices.json
   people.json
   weather.json
-  dialogue/
-  audio/
-  scenes/
+  layout.json
+  dialogue/<name>.json
+  audio/            optional
 ```
 
 Core systems read these files. Pack authors do not fork movement, journal, HUD, or save.
+Copy `game/packs/anira/` as a starting point, then run `godot --path game -- --pack=<pack_id>`.
+If something is missing or misspelled, the game stops and lists each file and field.
+
+| File | What it holds |
+| --- | --- |
+| `pack.json` | Title, starting clock and pack, shelter storage, carry limits, arrival text, body and fire tuning, recovery, guidance, ending |
+| `places.json` | `id`, `name`, `save`, `note`, `practical` (one useful line), `thought` (said on first arrival) |
+| `items.json` | `id`, `name`, `category`, `look`, `use`, `do_not`, `kg`. Optional: `effects` when used, `worn` effects while carried, `fire` (`tinder`, `dry`, `wet`), `carve_into`, `dries_into`, `source` for things that cannot be picked up |
+| `practices.json` | `id`, `name`, `text`, `limit`, and three lists of events: `watch`, `try`, `test` |
+| `people.json` | `id`, `name`, `place`, `dialogue` |
+| `dialogue/*.json` | Lines in priority order. The first entry whose `needs` are met and `without` are absent is spoken. `emits` records an event |
+| `weather.json` | Sunrise, sunset, clock speed, weather states, schedule, air temperature by clock |
+| `layout.json` | Paths and water as `[x, height, z]` points in metres, levelled `pads`, `places`, `structures`, `props`. North is negative z |
+
+### Events a practice can wait for
+
+`inspect:<item>`, `gather:<item>`, `use:<item>`, `reached:<place>`, `reached_in_fog:<place>`,
+`reached_before_dark:<place>`, `trampled:<person>`, `read_note`, `breakdown`, `left_light`, `fire_lit`,
+`fire_lit_sheltered`, `fire_failed`, `compass_in_fog`, `followed_water_in_fog`, `cut_living`, `rested_night`,
+`rested_by_fire`, `rested_watered`, and anything a dialogue entry emits.
+
+### Structure types
+
+`vehicle`, `landslide`, `cave`, `camp`, `spring`, `vista`, `marker`. A new mountain that needs something else,
+such as a bridge, adds one builder in `game/world/world_builder.gd`.
+Known limit: this version supports one vehicle, one cave and one camp per pack.
 
 ---
 

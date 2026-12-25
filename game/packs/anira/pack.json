@@ -1,0 +1,57 @@
+{
+  "format_version": 1,
+  "id": "anira",
+  "display_name": "Anira",
+  "title": "Mountain World",
+  "fantasy_line": "The jeep dies on the Broken Road. The older path to Kel still holds.",
+  "start": {
+    "place": "jeep",
+    "clock": "15:30",
+    "bag": { "boots": 1, "car_compass": 1 },
+    "body": { "warmth": 82, "wetness": 5, "stamina": 100, "food": 65, "water": 60 }
+  },
+  "storage": {
+    "wool_layer": 1, "rain_shell": 1, "tinder": 2, "cord": 1, "blade": 1, "car_kit": 1, "water_crate": 1
+  },
+  "carry": { "comfortable_kg": 7.0, "max_kg": 16.0, "slowest": 0.5, "wood_without_cord": 2 },
+  "arrival": {
+    "note_title": "A trail note, folded in the glovebox",
+    "note": "If the road is shut, do not wait for it.\n\nRiver first, then spring. The river is for your ears. The spring is for your mouth.\n\nIn cloud, listen. Do not climb.\n\nThe cave is past the spring. Bring dead wood and something dry to start it. I am usually about.",
+    "note_sign": "the trail keeper",
+    "opening": ["Rain on the roof. The heater still works.", "The radio has been mostly static since the last bridge."],
+    "break": ["The slope lets go ahead of you.", "The engine coughs once and does not come back.", "No signal. The road is finished."],
+    "leave_prompt": "The cabin is dry, but it cannot walk the valley. Take what the trail needs.",
+    "seconds_until_break": 50
+  },
+  "body": {
+    "comfort_temp": 16.0, "warmth_rate": 0.055, "base_insulation": 1.1,
+    "wet_chill": 12.0, "wind_chill": 8.0, "exertion_heat": 1.3, "shelter_heat": 2.4, "fire_heat": 18.0,
+    "rain_wetting": 2.1, "mist_wetting": 0.55, "river_wetting": 25.0, "fire_drying": 1.0, "shelter_drying": 0.12, "air_drying": 0.04,
+    "food_drain": 0.05, "water_drain": 0.09, "sleep_drain": 0.5, "wake_below_warmth": 25.0
+  },
+  "fire": { "minutes_per_wood": 240, "dry_wet_wood_minutes": 45, "max_exposed_wind": 0.5, "max_exposed_rain": 0.3 },
+  "recovery": { "hours_lost": 2, "warmth": 45, "wetness": 35, "stamina": 60, "line": "You wake cold, back where the wind cannot reach. You still know what you learned." },
+  "guidance": [
+    { "without": ["left_vehicle"], "text": "The road is shut. Look around the cabin, then choose what to carry." },
+    { "without": ["reached:river_anira"], "text": "Leave the road by the used path on the right. In the cedars the path fades. Stop, listen, and keep the river on your left." },
+    { "without": ["reached:high_spring"], "text": "Keep the river on your left and follow it up. The spring is where the path turns away from it." },
+    { "without": ["reached:rest_cave"], "text": "Climb from the spring to the shelf. Gather dead wood before the light goes." },
+    { "without": ["rested_night"], "text": "Build a fire at the cave hearth and rest until first light." },
+    { "without": ["reached:trail_end"], "text": "Take the last path up from the cave to Kel's edge." },
+    { "text": "You can see Kel. The mountain is larger than the road." }
+  ],
+  "ending": {
+    "place": "trail_end",
+    "title": "Kel's edge",
+    "lines": ["The forest falls away below you. A few lights hold in the fold of the valley.", "Behind you, somewhere under the cloud, the jeep is still where you left it."],
+    "after_night": "You kept a fire through the storm. The road was never the whole way.",
+    "without_night": "You came up without waiting for the night. The mountain will ask again."
+  },
+  "learning_outcomes": [
+    "The jeep got me to the valley. It could not finish the journey.",
+    "Wet clothes and night cold matter more than a full car kit.",
+    "Dead wood and a windbreak make fire. Wet wood and open wind do not.",
+    "In fog I follow the river, not the phone.",
+    "Some berries are not food, and living trees are not casual fuel."
+  ]
+}
