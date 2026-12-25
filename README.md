@@ -7,6 +7,10 @@ the player walks a forest path to a cave, keeps a fire through a storm, and reac
 
 ## Play it
 
+The browser build is in `web/`. Serve that folder and open `index.html`. Click the page once so the game can capture the mouse.
+
+From Godot:
+
 1. Install [Godot 4](https://godotengine.org/download) (built and tested with 4.7.1).
 2. In Godot, choose Import, pick `game/project.godot`, then press F5.
 
