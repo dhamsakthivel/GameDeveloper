@@ -26,6 +26,7 @@ var _slide := -1.0
 var _trampling := false
 var _breath := 2.0
 var _options_from := ""
+var _seat_warned := false
 
 
 func _ready() -> void:
@@ -121,10 +122,13 @@ func start(from_save: bool) -> void:
 	ui.hud.visible = true
 	playing = true
 	busy = false
+	_seat_warned = false
 	_grab_mouse()
 	if not session.broken_down:
 		for line in data.pack.arrival.opening:
 			ui.say(line)
+	if player.seated:
+		ui.say("You are still in the jeep. Move the mouse to look. Walking starts after you get out.")
 	await ui.fade(false, 1.4)
 
 
@@ -177,6 +181,7 @@ func _process(delta: float) -> void:
 	_places()
 	_manners()
 	_look()
+	_warn_if_seated()
 	_compass()
 	_listen()
 	_breath -= delta * (1.0 + player.effort * 0.6)
@@ -284,7 +289,14 @@ func _look() -> void:
 		looking_at = null
 	elif looking_at and not player.seated and looking_at.kind in ["glovebox", "radio", "phone", "door"]:
 		looking_at = null
-	ui.set_prompt("" if looking_at == null else "[%s]  %s" % [settings.key_name("interact"), looking_at.prompt])
+	if looking_at:
+		ui.set_prompt("[%s]  %s" % [settings.key_name("interact"), looking_at.prompt])
+	elif player.seated and session.broken_down:
+		ui.set_prompt("[%s]  Get out and choose what to carry" % settings.key_name("interact"))
+	elif player.seated:
+		ui.set_prompt("Look around the cabin. The road ahead is about to shut.")
+	else:
+		ui.set_prompt("")
 	for id in world.people:
 		var who: Node3D = world.people[id]
 		var to := player.position - who.global_position
@@ -310,6 +322,18 @@ func _compass() -> void:
 	ui.set_compass("Facing %s?  The arrow swings." % heading if foggy else "Facing %s.  %s is %d m back." % [heading, data.places[data.pack.start.place].name, int(session.position.distance_to(jeep))])
 
 
+func _warn_if_seated() -> void:
+	if _seat_warned or not player.seated or busy or ui.screen != "":
+		return
+	if Input.get_vector("left", "right", "forward", "back") == Vector2.ZERO:
+		return
+	_seat_warned = true
+	if session.broken_down:
+		ui.say("You cannot walk from the seat. Press %s to get out, then choose what to carry." % settings.key_name("interact"))
+	else:
+		ui.say("The jeep is still your seat. Wait for the road to shut, then press %s to get out." % settings.key_name("interact"))
+
+
 func _listen() -> void:
 	var on := Input.is_action_pressed("listen") and not player.seated
 	session.listening = on
@@ -324,7 +348,7 @@ func _listen() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not playing or busy or ui.screen != "":
 		return
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or OS.has_feature("web")):
 		settings.using_pad = false
 		player.look(event.relative)
 	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -410,6 +434,12 @@ func open_pack() -> void:
 func interact(target: Interactable = null) -> void:
 	var it := target if target else looking_at
 	if it == null:
+		if player.seated and session.broken_down:
+			_release()
+			ui.show_pack(true, "What will you carry?", true)
+			ui.say(data.pack.arrival.leave_prompt if not session.journal.has("left_vehicle") else "")
+		elif player.seated:
+			ui.say("Stay seated until the road shuts. Then press %s to get out." % settings.key_name("interact"))
 		return
 	match it.kind:
 		"item":

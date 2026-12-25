@@ -369,6 +369,9 @@ func show_title(has_save: bool) -> void:
 	buttons.add_child(_button("Options", "options", "title"))
 	if not OS.has_feature("web"):
 		buttons.add_child(_button("Quit", "quit"))
+	var help := _label("Click Start. Then move the mouse to look around. You begin seated, so walking comes after you get out.", 18, SOFT, sans, true)
+	help.custom_minimum_size.x = 420
+	col.add_child(help)
 	for b in buttons.get_children():
 		var s := StyleBoxFlat.new()
 		s.bg_color = Color(0.05, 0.07, 0.07, 0.62)
